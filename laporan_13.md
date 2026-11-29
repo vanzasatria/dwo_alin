@@ -1,4 +1,4 @@
-# Laporan Progres Pekan 14
+# Laporan Progres Pekan 13
 
 **Kelompok:** Kelompok 5\
 **Proses bisnis:** Online Sales\
