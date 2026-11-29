@@ -27,9 +27,9 @@ keseluruhan proyek perlu dikonfirmasi Project Manager.
 | No. | Target Pekan Ini | Status | Bukti / Keterangan |
 |---:|---|---|---|
 | 1 | Mengimplementasikan schema Mondrian berdasarkan desain OLAP Cube V2. | Selesai pada konfigurasi yang diuji | File [Schema XML](04-OLAP/schema.xml) dibuat menggunakan Schema Workbench. Schema berisi `Online Sales Cube`, fact table `fact_online_sales`, dan enam dimension. |
-| 2 | Menghubungkan Online Sales Cube dengan database `dw_kelompok_5`. | Selesai | Koneksi [Koneksi Database](laporan/tugas_pekan_13/1_Koneksi Database.png) berhasil digunakan pada Schema Workbench. |
-| 3 | Mendefinisikan Time Dimension pada tingkat Schema. | Selesai | [Dimensi Time](laporan/tugas_pekan_13/2_Definisi Time Dimensi.png) didefinisikan pada tingkat Schema dan digunakan oleh cube melalui `DimensionUsage` dengan foreign key `tanggal_key`. |
-| 4 | Membuat calculated members Average Discount dan Average Selling Price. | Selesai pada konfigurasi dan pengujian MDX | [Calculated Member](laporan/tugas_pekan_13/3_Calculated Member.png) Kedua calculated members berhasil dipanggil melalui query MDX. Formula menangani kondisi pembagian dengan nol. |
+| 2 | Menghubungkan Online Sales Cube dengan database `dw_kelompok_5`. | Selesai | Koneksi [Koneksi Database](laporan/tugas_pekan_13/1_Koneksi_Database.png) berhasil digunakan pada Schema Workbench. |
+| 3 | Mendefinisikan Time Dimension pada tingkat Schema. | Selesai | [Dimensi Time](laporan/tugas_pekan_13/2_Definisi_Time_Dimensi.png) didefinisikan pada tingkat Schema dan digunakan oleh cube melalui `DimensionUsage` dengan foreign key `tanggal_key`. |
+| 4 | Membuat calculated members Average Discount dan Average Selling Price. | Selesai pada konfigurasi dan pengujian MDX | [Calculated Member](laporan/tugas_pekan_13/3_Calculated_Member.png) Kedua calculated members berhasil dipanggil melalui query MDX. Formula menangani kondisi pembagian dengan nol. |
 | 5 | Menguji BQ1: tren Net Sales dan Transaction Count berdasarkan tahun. | Selesai | Hasil [MDX](laporan/tugas_pekan_13/5_MDX_BQ1A.png) dibandingkan dengan [SQL BQ1 A](laporan/tugas_pekan_13/5_SQL_BQ1A.png) berdasarkan `dim_tanggal.tahun`; nilai agregasi yang diuji sesuai. |
 | 6 | Menguji BQ1: tren Net Sales dan Transaction Count berdasarkan bulan. | Selesai | [MDX](laporan/tugas_pekan_13/5_MDX_BQ1B.png) menampilkan 38 anggota bulan yang memiliki transaksi, dari Mei 2011 sampai Juni 2014. Hasil dibandingkan dengan [SQL](laporan/tugas_pekan_13/5_SQL_BQ1B.png) pada tingkat tahun dan bulan; nilai yang diuji sesuai. |
 | 7 | Menguji BQ2: Net Sales dan Total Quantity berdasarkan kategori produk. | Selesai | Bikes, Accessories, dan Clothing menghasilkan nilai [MDX](laporan/tugas_pekan_13/5_MDX_BQ2.png) yang sesuai dengan [SQL](laporan/tugas_pekan_13/5_SQL_BQ2.png). Anggota kategori tanpa transaksi ditampilkan kosong pada MDX. |
@@ -289,8 +289,7 @@ dijalankan dan disimpan.
 
 Belum tersedia informasi terverifikasi mengenai kendala koordinasi,
 komunikasi, pembagian beban kerja, atau keterlambatan anggota selama
-Pekan 14. Bagian ini perlu dikonfirmasi kepada seluruh anggota sebelum
-laporan diserahkan.
+Pekan 14.
 
 ------------------------------------------------------------------------
 
@@ -346,99 +345,13 @@ pekerjaan Pekan 14 dan perlu dikonfirmasi oleh tim.*
 
 ## 6. Kontribusi Anggota
 
-  ------------------------------------------------------------------------------
-  Nama              Peran             Pekerjaan Pekan Ini   Bukti
-  ----------------- ----------------- --------------------- --------------------
-  Afiana Nurani     Project Manager   Mengkoordinasikan     Perlu dilengkapi
-                                      pekerjaan tim,        oleh anggota/PM
-                                      memantau progres,     
-                                      mengumpulkan bukti    
-                                      pengujian,            
-                                      mengonfirmasi         
-                                      kebutuhan keputusan   
-                                      sponsor, dan          
-                                      mengoordinasikan      
-                                      penyusunan laporan.   
-
-  Vernanda Pramudya ETL Developer     Mendukung pemeriksaan Perlu dilengkapi
-  Sejati                              konsistensi data fact 
-                                      dan dimension serta   
-                                      validasi hasil query  
-                                      SQL terhadap data     
-                                      Data Warehouse.       
-                                      Rincian kontribusi    
-                                      aktual perlu          
-                                      dikonfirmasi.         
-
-  Zyndi Auralia     Data Modeler      Meninjau kesesuaian   Perlu dilengkapi
-  Wibowo                              struktur fact,        
-                                      dimension, hierarki,  
-                                      dan relasi cube       
-                                      dengan Star Schema    
-                                      V2. Rincian           
-                                      kontribusi aktual     
-                                      perlu dikonfirmasi.   
-
-  Reva Luvika       OLAP Developer    Mengimplementasikan   `olap/schema.xml`,
-  Apriliani                           schema Mondrian,      `olap/query.mdx`,
-                                      shared Time           screenshot Schema
-                                      Dimension, hierarki   Workbench dan MDX
-                                      dimension, measures,  
-                                      calculated members,   
-                                      serta menjalankan     
-                                      query MDX BQ1--BQ5.   
-                                      Rincian pembagian     
-                                      pekerjaan aktual      
-                                      perlu dikonfirmasi.   
-
-  Caroline          Dashboard         Meninjau kebutuhan    Perlu dilengkapi
-  Febryanty         Developer         analisis dan kesiapan 
-                                      pemanfaatan hasil     
-                                      cube untuk dashboard. 
-                                      Rincian kontribusi    
-                                      aktual dan status     
-                                      integrasi perlu       
-                                      dikonfirmasi.         
-  ------------------------------------------------------------------------------
-
-**Catatan:** Tabel ini memuat pemetaan peran dan pekerjaan yang relevan
-dengan progres proyek. Setiap anggota perlu mengonfirmasi pekerjaan yang
-benar-benar dilakukan dan melengkapi bukti sebelum laporan diserahkan.
-
-------------------------------------------------------------------------
-
-## 7. Lampiran Bukti Tangkapan Layar
-
-Lampiran yang perlu dimasukkan ke repository:
-
-1.  Screenshot koneksi Schema Workbench ke database `dw_kelompok_5`.
-2.  Screenshot struktur `Online Sales Schema` dan `Online Sales Cube`.
-3.  Screenshot shared Time Dimension pada tingkat Schema dan
-    `DimensionUsage` pada cube.
-4.  Screenshot hierarki Time, Product, Customer, Territory, Promotion,
-    dan Currency.
-5.  Screenshot konfigurasi lima measures utama.
-6.  Screenshot konfigurasi dan pengujian calculated members Average
-    Discount serta Average Selling Price.
-7.  Screenshot query dan hasil MDX BQ1 tahunan.
-8.  Screenshot query dan hasil MDX BQ1 bulanan.
-9.  Screenshot query dan hasil SQL BQ1 tahunan dan bulanan.
-10. Screenshot query dan hasil MDX serta SQL BQ2.
-11. Screenshot query dan hasil MDX serta SQL BQ3.
-12. Screenshot query dan hasil MDX serta SQL BQ4.
-13. Screenshot query dan hasil MDX serta SQL BQ5.
-14. Screenshot pemeriksaan `dim_promotion` yang menunjukkan anggota
-    `No Promotion` tidak memiliki transaksi.
-15. Screenshot query pada database sumber `adventureworks` yang
-    menunjukkan penggunaan `specialofferid` 1, 2, 13, dan 14.
-16. File `olap/schema.xml`.
-17. File `olap/query.mdx`.
-18. File query SQL validasi.
-19. File `laporan/pekan-14.md`.
-
-Pastikan seluruh file bukti benar-benar tersedia. Gunakan tautan relatif
-sesuai struktur folder repository kelompok. Jangan mencantumkan tautan
-screenshot yang belum tersedia.
+| No. | Nama Anggota | Peran | Kontribusi / Tanggung Jawab | Bukti Commit |
+|---:|---|---|---|---|
+| 1 | Afiana Nurani | Project Manager | Mengkoordinasikan pengerjaan proyek, memantau progres setiap anggota, dan memastikan hasil pekerjaan sesuai target pekan. | |
+| 2 | Vernanda Pramudya Sejati | ETL Developer | Menangani proses ETL, pemuatan data ke Data Warehouse, serta pemeriksaan hasil pemuatan data. | |
+| 3 | Zyndi Auralia Wibowo | Data Modeler | Menyusun dan memelihara rancangan dimensional Data Warehouse, termasuk fact table dan dimension table. | |
+| 4 | Reva Luvika Apriliani | OLAP Developer | Mengembangkan schema OLAP Mondrian, mengonfigurasi cube, measures, dimensions, calculated members, serta menguji query MDX dan membandingkannya dengan SQL. |[Bukti Commit](laporan/tugas_pekan_13/bukti_commit_reva.png) |
+| 5 | Caroline Febryanty | Dashboard Developer | Menangani perancangan dan pengembangan dashboard berdasarkan kebutuhan analisis Online Sales serta menyiapkan integrasi hasil OLAP. | |
 
 ------------------------------------------------------------------------
 
